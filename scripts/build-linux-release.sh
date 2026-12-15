@@ -33,6 +33,13 @@ for appimage in "${appimages[@]}"; do
         exit 1
       fi
     done
-    echo "Verified .DirIcon and Flashot.desktop in ${appimage##*/}"
+
+    # Resolve dependencies on the release baseline, preferring bundled libraries.
+    if ! dependencies="$(LC_ALL=C LD_LIBRARY_PATH="$appdir/usr/lib" ldd "$appdir/usr/bin/flashot" 2>&1)" ||
+      [[ "$dependencies" == *"not found"* ]]; then
+      printf '%s: unresolved runtime dependencies\n%s\n' "${appimage##*/}" "$dependencies" >&2
+      exit 1
+    fi
+    echo "Verified AppImage metadata and runtime dependencies in ${appimage##*/}"
   )
 done
