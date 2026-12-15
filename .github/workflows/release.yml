@@ -246,6 +246,7 @@ jobs:
           releaseDraft: ${{ env.RELEASE_DRAFT }}
           prerelease: ${{ env.RELEASE_PRERELEASE }}
           assetNamePattern: "[name]_[version]_[arch][ext]"
+          tauriScript: ${{ runner.os == 'Linux' && format('bash scripts/build-linux-release.sh {0}', matrix.rust-target) || '' }}
           args: ${{ matrix.tauri-args }}
 
   publish-beta-updater-manifest:
