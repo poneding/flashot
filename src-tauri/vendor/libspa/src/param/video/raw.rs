@@ -228,7 +228,7 @@ impl VideoInfoRaw {
     pub fn new() -> Self {
         // SAFETY: spa_video_info_raw is a C data structure with no invalid
         // bit patterns, and every field used by the Rust API is initialized.
-        let mut raw = unsafe { std::mem::zeroed() };
+        let mut raw: spa_sys::spa_video_info_raw = unsafe { std::mem::zeroed() };
         raw.format = VideoFormat::Unknown.as_raw();
         raw.modifier = 0;
         raw.size = Rectangle {
