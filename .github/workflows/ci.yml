@@ -45,8 +45,18 @@ jobs:
           sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libpipewire-0.3-dev libwayland-dev libgbm-dev libegl-dev
 
       - name: Cargo check
-        run: cd src-tauri && cargo check --all-targets
+        shell: bash
+        run: |
+          set -o pipefail
+          cd src-tauri
+          cargo check --all-targets 2>&1 | tee cargo-check.log
 
+      - name: Report cargo check failure
+        if: failure()
+        shell: bash
+        run: |
+          details="$(tail -n 100 src-tauri/cargo-check.log 2>/dev/null | sed -e 's/%/%25/g' -e 's/\r/%0D/g' -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"
+          echo "::error title=Cargo check failed::$details"
       - name: Cargo clippy
         run: cd src-tauri && cargo clippy --all-targets -- -D warnings
 
