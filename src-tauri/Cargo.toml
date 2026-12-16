@@ -92,6 +92,9 @@ windows = { version = "0.62", features = [
   "Win32_System_Ole",
 ] }
 
+[patch.crates-io]
+libspa = { path = "vendor/libspa" }
+
 [dev-dependencies]
 tempfile = "3"
 criterion = { version = "0.8", features = ["html_reports"] }
